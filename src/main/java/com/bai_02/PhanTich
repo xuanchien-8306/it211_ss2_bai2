@@ -1,0 +1,28 @@
+Phần 1 - Phân tích logic
+1. Khác nhau giữa POST và PUT
+POST	                                            PUT
+Dùng để tạo mới dữ liệu	                    Dùng để cập nhật dữ liệu
+Có thể tạo nhiều bản ghi mới	            Chỉ sửa bản ghi đã tồn tại
+Không idempotent	                        Có idempotent
+Gửi nhiều lần có thể tạo dữ liệu trùng	    Gửi nhiều lần kết quả vẫn như nhau
+
+2. Idempotent nghĩa là:
+Gửi request nhiều lần → kết quả vẫn giống nhau
+Ví dụ:
+PUT
+PUT /api/customers/1
+gửi 10 lần vẫn chỉ cập nhật customer id = 1.
+
+POST
+POST /api/customers
+gửi 10 lần có thể tạo 10 customer mới.
+
+3. Vì sao dùng POST cho cả tạo và cập nhật gây lỗi?
+Trong code cũ:
+@PostMapping
+public ResponseEntity<Customer> createOrUpdateCustomer(...)
+API này vừa:
+tạo mới
+vừa cập nhật
+=> logic bị lẫn.
+
